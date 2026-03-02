@@ -1,0 +1,14 @@
+<div class="chat-widget">
+  <div class="chat-container">
+    @if (isLogo) {
+      <img src="logo.png" alt="logo" class="logo" />
+    } @else {
+      <div class="user message">{{ userInput }}</div>
+      <div class="assistant message">{{ aiResponse }}</div>
+    }
+  </div>
+  <div class="input-area">
+    <input #input type="text" placeholder="Ask Chat" />
+    <button class="send-btn" (click)="onSend(input)">↑</button>
+  </div>
+</div>

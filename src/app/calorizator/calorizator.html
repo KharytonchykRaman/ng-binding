@@ -1,0 +1,22 @@
+<div class="product-card" id="header">
+  <h3>Изображение</h3>
+  <h3 class="product-title">Название</h3>
+  <div class="proteins">Бел, г</div>
+  <div class="fats">Жир, г</div>
+  <div class="carbohydrates">Угл, г</div>
+  <div class="kcalories">Кал, ккал</div>
+</div>
+@for (pr of products; track $index) {
+  <div class="product-card" [class.even-card] = "$index % 2 === 1">
+    @if (pr.imgSrc) {
+      <img src="{{ pr.imgSrc }}" alt="{{ pr.title }}" class="product-image" />
+    } @else {
+      <p>Изображение отсутствует</p>
+    }
+    <h3 class="product-title">{{ pr.title }}</h3>
+    <div class="proteins">{{ pr.proteins }}</div>
+    <div class="fats">{{ pr.fats }}</div>
+    <div class="carbohydrates">{{ pr.carbohydrates }}</div>
+    <div class="kcalories">{{ pr.kcalories }}</div>
+  </div>
+}

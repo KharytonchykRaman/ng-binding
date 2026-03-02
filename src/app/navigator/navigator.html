@@ -1,0 +1,22 @@
+<nav class="navbar">
+  <button class="nav-btn" (click)="window = 'main'">Main</button>
+  <button class="nav-btn" (click)="window = 'calculator'">CALCULATOR</button>
+  <button class="nav-btn" (click)="window = 'ai-chat'">AI-CHAT</button>
+  <button class="nav-btn" (click)="window = 'catalog'">CATALOG</button>
+  <button class="nav-btn" (click)="window = 'calorizator'">CALORIZATOR</button>
+</nav>
+
+@switch (window) {
+  @case ('calculator') {
+    <app-calculator></app-calculator>
+  }
+  @case ('ai-chat') {
+    <app-ai-chat></app-ai-chat>
+  }
+  @case ('catalog') {
+    <app-catalog></app-catalog>
+  }
+  @case ('calorizator') {
+    <app-calorizator></app-calorizator>
+  }
+}

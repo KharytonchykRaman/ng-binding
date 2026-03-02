@@ -1,0 +1,26 @@
+<div class="calculator">
+  <h2>Калькулятор</h2>
+
+  <div class="inputs">
+    <input type="number" [(ngModel)]="firstNumber" placeholder="Первое число" />
+    <select [(ngModel)]="operation">
+      <option value="+">+</option>
+      <option value="-">−</option>
+      <option value="*">×</option>
+      <option value="/">÷</option>
+      <option value="^">^</option>
+    </select>
+    <input type="number" [(ngModel)]="secondNumber" placeholder="Второе число" />
+  </div>
+
+  <button (click)="calculate()">Посчитать</button>
+
+  <div class="history" *ngIf="history.length > 0">
+    <h3>История операций:</h3>
+    <ul>
+      @for (item of history; track $index) {
+        <li>{{ item }}</li>
+      }
+    </ul>
+  </div>
+</div>

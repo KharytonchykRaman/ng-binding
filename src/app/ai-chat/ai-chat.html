@@ -1,0 +1,18 @@
+<div class="chat-widget">
+  <div class="chat-container">
+    @if (isLogo) {
+      <img src="logo.png" alt="logo" class="logo" />
+    } @else {
+      @for (obj of dialog; track $index) {
+        <div class="user message">{{ obj.userInput }}</div>
+        <div class="assistant message">
+          {{ obj.aiResponse }} <img src="{{ obj.randImg }}" alt="" class="logo" />
+        </div>
+      }
+    }
+  </div>
+  <div class="input-area">
+    <input #input type="text" placeholder="Ask Chat" />
+    <button class="send-btn" (click)="onSend(input)">↑</button>
+  </div>
+</div>

@@ -1,0 +1,36 @@
+<div class="container">
+  <h2>Добавить SSD</h2>
+
+  <input type="text" [(ngModel)]="newTitle" placeholder="title" />
+  <input type="text" [(ngModel)]="newImg" placeholder="img src" />
+  <select [(ngModel)]="newCapacityGB">
+    <option value="0" disabled>Объём накопителя</option>
+    <option *ngFor="let cap of capacities" [value]="cap">{{ cap }} ГБ</option>
+  </select>
+  <input type="number" [(ngModel)]="newPrice" placeholder="price" />
+  <button
+    (click)="onAddProduct()"
+    [disabled]="!newTitle && !newImg && (newPrice < 1 || newPrice > 99999) && newCapacityGB === 0"
+  >
+    Добавить
+  </button>
+</div>
+
+@for (pr of products; track $index) {
+  <div class="product-card">
+    <img src="{{ pr.img }}" alt="{{ pr.title }}" class="product-image" />
+    <div class="product-info">
+      <h3 class="product-title">{{ pr.title }}</h3>
+      <div class="product-meta">
+        <span class="capacity">{{ pr.capacityTB }} ТБ</span>
+      </div>
+    </div>
+
+    @if (pr.offers === 0) {
+      <div class="product-price">Нет в наличии</div>
+    } @else {
+      <div class="product-price">от {{ pr.price }} ₽</div>
+      <button class="btn-offers">{{ pr.offers }} предложения</button>
+    }
+  </div>
+}
